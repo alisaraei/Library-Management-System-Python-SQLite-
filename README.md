@@ -51,7 +51,7 @@ Library-Management-System/
 | title | TEXT |
 | author | TEXT |
 | year | INTEGER |
-| available | INTEGER |
+|available | INTEGER | Number of available copies
 
 ---
 
@@ -80,12 +80,16 @@ Library-Management-System/
 ## ▶️ Run
 
 ```bash
+git clone <repository-url>
+cd Library-Management-System
 python main.py
 ```
 
----
 
 
 ##  Author
 
 Ali Saraei
+
+GitHub:
+https://github.com/alisaraei

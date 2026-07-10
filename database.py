@@ -40,8 +40,19 @@ def add_book():
 
 def show_books():
     rows = fetch_books()
+    print('-' * 40)
     for row in rows:
-        print(row)
+        if row[4] != 0 :
+            status = "available"
+        else:
+            status = "out of Stock"
+        print(f" ID       : {row[0]}")
+        print(f"Title     : {row[1]}")
+        print(f"Author    : {row[2]}")
+        print(f"year      : {row[3]}")
+        print(f"Available : {row[4]}")
+        print(f"Status    : {status}")
+        print('-'*40)
 
 def search_book():
     title = input('Enter book title: ')
@@ -54,8 +65,20 @@ def search_book():
         return
     cursor.close()
     connection.close()
+    print('-' * 40)
     for row in rows:
-        print(row)
+        if row[4] != 0 :
+            status = "available"
+        else:
+            status = "out of Stock"
+        print(f" ID       : {row[0]}")
+        print(f"Title     : {row[1]}")
+        print(f"Author    : {row[2]}")
+        print(f"year      : {row[3]}")
+        print(f"Available : {row[4]}")
+        print(f"Status    : {status}")
+        print('-'*40)
+
 
 def update_book():
     show_books()
@@ -78,6 +101,7 @@ def update_book():
     execute_query(
         '''UPDATE books SET title = ?, author = ?, year = ? , available = ? WHERE id = ?;''' ,
         (title, author, year , available, book_id))
+    print("Book updated successfully.")
 
 def fetch_books():
     connection = connect_db()
@@ -108,7 +132,7 @@ def return_book():
     execute_query(
         '''UPDATE books SET  available = available+1 WHERE id = ? ;''' ,
         (book_id ,))
-    print('Book borrowed successfully.')
+    print("Book returned successfully.")
 
 
 def execute_query(query,parameters=()):
