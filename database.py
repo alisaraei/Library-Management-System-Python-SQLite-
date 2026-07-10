@@ -57,7 +57,7 @@ def search_book():
     for row in rows:
         print(row)
 
-def Update_book():
+def update_book():
     show_books()
     book_id = input('Enter book id you want to update: ')
     title = input('Enter now title: ')
@@ -87,6 +87,21 @@ def fetch_books():
     cursor.close()
     connection.close()
     return rows
+
+def delete_book():
+    show_books()
+    book_id = input('Enter book id you want to delete: ')
+    execute_query('DELETE FROM books WHERE id = ?', (book_id,))
+    print('Book deleted successfully.')
+
+def borrow_book():
+    show_books()
+    book_id = input('Enter book id you want to borrow: ')
+    execute_query(
+        '''UPDATE books SET  available = available-1 WHERE id = ? AND available>0 ;''' ,
+        (book_id ,))
+    print('Book borrowed successfully.')
+
 
 def execute_query(query,parameters=()):
     connection = connect_db()
