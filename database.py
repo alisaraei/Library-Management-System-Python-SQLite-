@@ -43,7 +43,6 @@ def show_books():
     for row in rows:
         print(row)
 
-
 def search_book():
     title = input('Enter book title: ')
     connection = connect_db()
@@ -57,6 +56,28 @@ def search_book():
     connection.close()
     for row in rows:
         print(row)
+
+def Update_book():
+    show_books()
+    book_id = input('Enter book id you want to update: ')
+    title = input('Enter now title: ')
+    author = input('Enter now author: ')
+    try:
+        year = int(input('Enter now year: '))
+    except ValueError:
+        print('Invalid input')
+        return
+    try:
+        available = int(input('now Available copies:'))
+        if available < 0 :
+            print('Invalid input')
+            return
+    except ValueError:
+        print('Invalid input')
+        return
+    execute_query(
+        '''UPDATE books SET title = ?, author = ?, year = ? , available = ? WHERE id = ?;''' ,
+        (title, author, year , available, book_id))
 
 def fetch_books():
     connection = connect_db()
