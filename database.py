@@ -7,10 +7,10 @@ def books_table():
     execute_query(
     '''CREATE TABLE IF NOT EXISTS books (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT,
-    author TEXT,
-    year INTEGER,
-    available INTEGER
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    year INTEGER NOT NULL,
+    available INTEGER NOT NULL
 );
 ''')
 
@@ -39,16 +39,33 @@ def add_book():
     print("Book added successfully.")
 
 def show_books():
+    rows = fetch_books()
+    for row in rows:
+        print(row)
+
+
+def search_book():
+    title = input('Enter book title: ')
+    connection = connect_db()
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM books WHERE title = ?', (title,))
+    rows = cursor.fetchall()
+    if rows == []:
+        print('Book not found')
+        return
+    cursor.close()
+    connection.close()
+    for row in rows:
+        print(row)
+
+def fetch_books():
     connection = connect_db()
     cursor = connection.cursor()
     cursor.execute('SELECT * FROM books')
     rows = cursor.fetchall()
-    for row in rows:
-        print(row)
     cursor.close()
     connection.close()
-
-
+    return rows
 
 def execute_query(query,parameters=()):
     connection = connect_db()
