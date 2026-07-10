@@ -102,6 +102,14 @@ def borrow_book():
         (book_id ,))
     print('Book borrowed successfully.')
 
+def return_book():
+    show_books()
+    book_id = input('Enter book id you want to borrow: ')
+    execute_query(
+        '''UPDATE books SET  available = available+1 WHERE id = ? ;''' ,
+        (book_id ,))
+    print('Book borrowed successfully.')
+
 
 def execute_query(query,parameters=()):
     connection = connect_db()
